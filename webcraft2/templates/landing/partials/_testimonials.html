@@ -1,0 +1,59 @@
+<section id="komentar" style="background: var(--bg2);">
+  <div class="section-tag">Testimoni</div>
+  <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:20px;">
+    <h2 class="section-title">Kata mereka<br>tentang kami</h2>
+    <a href="#order" class="btn-primary">Jadi Klien Kami</a>
+  </div>
+
+  <!-- ── Komentar dari DB (sudah di-approve admin) ────────── -->
+  {% if komentar_list %}
+  <div class="testimonials-grid">
+    {% for k in komentar_list %}
+    <div class="testi-card fade-in">
+      <div class="testi-stars">{{ k.get_stars }}</div>
+      <p class="testi-text">"{{ k.isi }}"</p>
+      <div class="testi-author">
+        <div class="testi-avatar">{{ k.nama|slice:":2"|upper }}</div>
+        <div>
+          <div class="testi-name">{{ k.nama }}</div>
+          <div class="testi-role">{{ k.created_at|date:"d M Y" }}</div>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="empty-state">
+    <p style="font-size: 3rem; margin-bottom: 16px;">💬</p>
+    <p>Belum ada testimoni. Jadilah klien pertama kami!</p>
+  </div>
+  {% endif %}
+
+  <!-- ── Form Komentar ──────────────────────────────────── -->
+  <div class="comment-form-wrap">
+    <h3 class="comment-form-title">Tinggalkan Komentar</h3>
+    <p class="comment-form-sub">Punya pertanyaan atau pengalaman? Tulis di sini!</p>
+
+    <div class="form-group">
+      <label>Nama Kamu</label>
+      <input type="text" id="c-nama" placeholder="Nama lengkap atau alias">
+    </div>
+    <div class="form-group">
+      <label>Rating</label>
+      <select id="c-rating">
+        <option value="5">★★★★★ — Sangat Puas</option>
+        <option value="4">★★★★☆ — Puas</option>
+        <option value="3">★★★☆☆ — Cukup</option>
+        <option value="2">★★☆☆☆ — Kurang</option>
+        <option value="1">★☆☆☆☆ — Tidak Puas</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Komentar / Pertanyaan</label>
+      <textarea id="c-isi" placeholder="Tulis komentar atau pertanyaan kamu..."></textarea>
+    </div>
+    <button id="comment-btn" class="submit-btn submit-btn-sm" onclick="submitKomentar()">
+      Kirim Komentar
+    </button>
+  </div>
+</section>

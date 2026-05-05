@@ -1,0 +1,37 @@
+{% load static %}
+<footer>
+  <div class="footer-brand">
+    <div class="logo">Ascen<span>drix</span></div>
+    <p>Studio digital yang fokus pada hasil nyata. Kami tidak hanya bikin website — kami bangun aset digital untuk bisnis Anda tumbuh.</p>
+  </div>
+
+  <div class="footer-col">
+    <h5>Layanan</h5>
+    <a href="{% url 'landing:index' %}#services">Landing Page</a>
+    <a href="{% url 'landing:index' %}#services">Website Bisnis</a>
+    <a href="{% url 'landing:index' %}#services">Toko Online</a>
+    <a href="{% url 'landing:index' %}#services">PWA</a>
+    <a href="{% url 'landing:index' %}#services">Maintenance</a>
+  </div>
+
+  <div class="footer-col">
+    <h5>Perusahaan</h5>
+    <a href="{% url 'landing:about' %}">Tentang Kami</a>
+    <a href="{% url 'landing:portfolio' %}">Portofolio</a>
+    <a href="#">Blog</a>
+  </div>
+
+  <div class="footer-col">
+    <h5>Kontak</h5>
+    <!-- ⚠️ GANTI dengan nomor WA dan email kalian yang asli! -->
+    <a href="https://wa.me/62XXXXXXXXXXX" target="_blank">WhatsApp</a>
+    <a href="mailto:halo@ascendrix.id">Email</a>
+    <a href="#" target="_blank">Instagram</a>
+    <a href="#" target="_blank">LinkedIn</a>
+  </div>
+</footer>
+
+<div class="footer-bottom">
+  <span>© 2025 Ascendrix Studio. All rights reserved.</span>
+  <span>Made with ❤️ in Indonesia · Powered by Django</span>
+</div>

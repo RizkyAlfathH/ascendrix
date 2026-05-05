@@ -1,0 +1,69 @@
+{% load static %}<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Ascendrix Studio — Rising Beyond Limits{% endblock %}</title>
+  <meta name="description" content="Jasa pembuatan website profesional. Landing page, toko online, web app. Fast, beautiful, results-driven.">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,300&display=swap" rel="stylesheet">
+
+  <!-- Main CSS -->
+  <link rel="stylesheet" href="{% static 'css/main.css' %}">
+
+  {% block extra_css %}{% endblock %}
+</head>
+<body>
+
+  <!-- Custom Cursor -->
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-trail" id="cursorTrail"></div>
+
+  <!-- Django Flash Messages -->
+  {% if messages %}
+  <div class="django-messages">
+    {% for message in messages %}
+    <div class="msg {% if message.tags == 'success' %}msg-success{% else %}msg-error{% endif %}">
+      {{ message }}
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  <!-- Navbar -->
+  {% include "landing/partials/_navbar.html" %}
+
+  <!-- Main Content -->
+  {% block content %}{% endblock %}
+
+  <!-- Footer -->
+  {% include "landing/partials/_footer.html" %}
+
+  <!-- Notification Toast -->
+  <div class="notification" id="notification">
+    <div class="notification-title" id="notif-title"></div>
+    <div class="notification-text"  id="notif-text"></div>
+  </div>
+
+  <!-- Three.js CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <!-- URL vars for JS (AJAX endpoints) -->
+  <script>
+    const ORDER_URL   = "{% url 'landing:kirim_order' %}";
+    const COMMENT_URL = "{% url 'landing:kirim_komentar' %}";
+  </script>
+
+  <!-- Main JS -->
+  <script src="{% static 'js/main.js' %}"></script>
+
+  <!-- 3D Animations (loaded after Three.js) -->
+  <script src="{% static 'js/hero3d.js' %}"></script>
+  <script src="{% static 'js/showcase3d.js' %}"></script>
+
+  {% block extra_js %}{% endblock %}
+</body>
+</html>

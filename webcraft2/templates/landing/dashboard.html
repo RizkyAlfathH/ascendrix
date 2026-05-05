@@ -1,0 +1,733 @@
+{% load static %}<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Admin — Ascendrix Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,300&display=swap" rel="stylesheet">
+
+<style>
+/* ── CSS Variables (dari main.css, tapi isolated) ────────── */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+:root {
+  --bg:     #050508;
+  --bg2:    #0a0a12;
+  --accent: #00f5c4;
+  --accent2:#7c3aed;
+  --accent3:#f59e0b;
+  --text:   #e8e8f0;
+  --muted:  #6b6b80;
+  --card:   rgba(255,255,255,0.03);
+  --border: rgba(255,255,255,0.06);
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  overflow-x: hidden;
+  cursor: default;
+}
+
+/* Notification Toast (dari main.css) */
+.notification {
+  position: fixed; bottom: 32px; right: 32px;
+  background: var(--bg2); border: 1px solid var(--accent);
+  border-radius: 12px; padding: 16px 20px;
+  z-index: 9999; min-width: 280px;
+  transform: translateY(20px); opacity: 0;
+  transition: all 0.3s ease; pointer-events: none;
+}
+.notification.show { transform: translateY(0); opacity: 1; }
+.notification-title { font-weight: 700; margin-bottom: 4px; font-size: 0.9rem; }
+.notification-text  { font-size: 0.82rem; color: var(--muted); }
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.4; }
+}
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Reset konflik dari main.css ─────────────────────────── */
+body { cursor: default !important; padding-top: 0 !important; }
+.cursor, .cursor-trail { display: none !important; }
+nav#main-nav { display: none !important; }
+footer, .footer-bottom { display: none !important; }
+
+/* ── Layout ──────────────────────────────────────────────── */
+.dash-wrap {
+  display: flex !important;
+  min-height: 100vh;
+  padding-top: 0 !important;
+}
+
+/* ── Sidebar ─────────────────────────────────────────────── */
+.dash-sidebar {
+  width: 240px !important;
+  flex-shrink: 0 !important;
+  background: var(--bg2) !important;
+  border-right: 1px solid var(--border) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  padding: 32px 0 !important;
+  position: fixed !important;
+  top: 0 !important; left: 0 !important; bottom: 0 !important;
+  z-index: 200 !important;
+  backdrop-filter: none !important;
+  border-bottom: none !important;
+  justify-content: flex-start !important;
+}
+.dash-logo {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.3rem; font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--text);
+  padding: 0 24px 32px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 16px;
+}
+.dash-logo span { color: var(--accent); }
+
+.dash-nav { display: flex !important; flex-direction: column !important; gap: 4px !important; padding: 0 12px !important; flex: 1 !important; list-style: none !important; }
+.dash-nav-item {
+  display: flex !important; align-items: center !important; gap: 10px !important;
+  padding: 10px 14px !important; border-radius: 10px !important;
+  color: var(--muted) !important; text-decoration: none !important;
+  font-size: 0.875rem !important; font-weight: 500 !important;
+  transition: all 0.2s !important; position: relative !important;
+  letter-spacing: normal !important; text-transform: none !important;
+}
+.dash-nav-item:hover { background: rgba(255,255,255,0.04); color: var(--text); }
+.dash-nav-item.active { background: rgba(0,245,196,0.08); color: var(--accent); }
+.dash-nav-icon { font-size: 1rem; }
+.dash-badge {
+  margin-left: auto;
+  background: rgba(0,245,196,0.15);
+  color: var(--accent);
+  font-size: 0.7rem; font-weight: 700;
+  padding: 2px 8px; border-radius: 100px;
+  min-width: 24px; text-align: center;
+}
+.dash-badge-new { background: rgba(239,68,68,0.15); color: #ef4444; }
+
+.dash-sidebar-footer {
+  padding: 20px 24px 0;
+  border-top: 1px solid var(--border);
+  display: flex; flex-direction: column; gap: 8px;
+}
+.dash-back-link, .dash-logout {
+  font-size: 0.8rem; color: var(--muted);
+  text-decoration: none; transition: color 0.2s;
+}
+.dash-back-link:hover { color: var(--accent); }
+.dash-logout:hover { color: #ef4444; }
+
+/* ── Main ────────────────────────────────────────────────── */
+.dash-main {
+  flex: 1;
+  margin-left: 240px;
+  padding: 40px 48px;
+  min-height: 100vh;
+}
+
+/* ── Header ──────────────────────────────────────────────── */
+.dash-header {
+  display: flex; justify-content: space-between;
+  align-items: flex-start; margin-bottom: 36px;
+}
+.dash-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.8rem; font-weight: 800;
+  letter-spacing: -0.03em; margin-bottom: 4px;
+}
+.dash-subtitle { color: var(--muted); font-size: 0.875rem; }
+.dash-header-right {
+  display: flex; align-items: center; gap: 12px;
+}
+.dash-live-dot {
+  width: 8px; height: 8px;
+  background: var(--accent); border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+.dash-live-text { font-size: 0.8rem; color: var(--accent); font-weight: 600; }
+.dash-refresh-btn {
+  background: var(--card); border: 1px solid var(--border);
+  color: var(--muted); padding: 8px 18px;
+  border-radius: 8px; font-size: 0.8rem;
+  cursor: pointer; transition: all 0.2s;
+  font-family: 'DM Sans', sans-serif;
+}
+.dash-refresh-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+/* ── Stats ───────────────────────────────────────────────── */
+.dash-stats {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 16px; margin-bottom: 28px;
+}
+.dash-stat-card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 14px; padding: 24px;
+  transition: all 0.3s;
+}
+.dash-stat-card:hover { border-color: rgba(0,245,196,0.2); }
+.dash-stat-num {
+  font-family: 'Syne', sans-serif;
+  font-size: 2rem; font-weight: 800;
+  color: var(--accent); letter-spacing: -0.03em;
+  margin-bottom: 4px;
+}
+.dash-stat-new .dash-stat-num { color: #ef4444; }
+.dash-stat-progress .dash-stat-num { color: #f59e0b; }
+.dash-stat-done .dash-stat-num { color: #22c55e; }
+.dash-stat-label { font-size: 0.8rem; color: var(--muted); }
+
+/* ── Toolbar ─────────────────────────────────────────────── */
+.dash-toolbar {
+  display: flex; gap: 12px; margin-bottom: 16px;
+}
+.dash-search {
+  flex: 1;
+  background: var(--card); border: 1px solid var(--border);
+  color: var(--text); padding: 10px 16px;
+  border-radius: 10px; font-size: 0.875rem;
+  font-family: 'DM Sans', sans-serif;
+  outline: none; transition: border 0.2s;
+}
+.dash-search:focus { border-color: var(--accent); }
+.dash-search::placeholder { color: var(--muted); }
+.dash-select {
+  background: var(--card); border: 1px solid var(--border);
+  color: var(--text); padding: 10px 16px;
+  border-radius: 10px; font-size: 0.875rem;
+  font-family: 'DM Sans', sans-serif;
+  outline: none; cursor: pointer;
+}
+
+/* ── Table ───────────────────────────────────────────────── */
+.dash-table-wrap {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 16px; overflow: hidden;
+}
+.dash-table { width: 100%; border-collapse: collapse; }
+.dash-table thead tr {
+  border-bottom: 1px solid var(--border);
+}
+.dash-table th {
+  padding: 14px 20px; text-align: left;
+  font-size: 0.75rem; color: var(--muted);
+  font-weight: 600; letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.dash-table td {
+  padding: 16px 20px;
+  border-bottom: 1px solid rgba(255,255,255,0.03);
+  font-size: 0.875rem; vertical-align: middle;
+}
+.dash-table tbody tr:last-child td { border-bottom: none; }
+.dash-table tbody tr:hover { background: rgba(255,255,255,0.02); }
+.dash-loading { text-align: center; color: var(--muted); padding: 48px !important; }
+
+/* Klien cell */
+.dash-klien-name { font-weight: 600; margin-bottom: 2px; }
+.dash-klien-email { font-size: 0.78rem; color: var(--muted); }
+
+/* Status badge */
+.status-badge {
+  display: inline-block;
+  padding: 4px 12px; border-radius: 100px;
+  font-size: 0.72rem; font-weight: 700;
+  letter-spacing: 0.05em; text-transform: uppercase;
+}
+.status-baru       { background: rgba(239,68,68,0.12);  color: #ef4444; }
+.status-diproses   { background: rgba(0,245,196,0.10);  color: var(--accent); }
+.status-menunggu   { background: rgba(245,158,11,0.12); color: #f59e0b; }
+.status-dikerjakan { background: rgba(99,102,241,0.12); color: #818cf8; }
+.status-selesai    { background: rgba(34,197,94,0.12);  color: #22c55e; }
+.status-batal      { background: rgba(107,114,128,0.12);color: #6b7280; }
+
+/* Aksi buttons */
+.dash-btn-detail {
+  background: transparent; border: 1px solid var(--border);
+  color: var(--muted); padding: 6px 14px;
+  border-radius: 8px; font-size: 0.78rem;
+  cursor: pointer; transition: all 0.2s;
+  font-family: 'DM Sans', sans-serif; margin-right: 6px;
+}
+.dash-btn-detail:hover { border-color: var(--accent); color: var(--accent); }
+.dash-btn-wa-sm {
+  background: rgba(37,211,102,0.1); border: 1px solid rgba(37,211,102,0.2);
+  color: #25d366; padding: 6px 14px;
+  border-radius: 8px; font-size: 0.78rem;
+  cursor: pointer; transition: all 0.2s;
+  font-family: 'DM Sans', sans-serif;
+}
+.dash-btn-wa-sm:hover { background: rgba(37,211,102,0.2); }
+
+/* ── Modal ───────────────────────────────────────────────── */
+.dash-modal-overlay {
+  display: none; position: fixed;
+  inset: 0; background: rgba(0,0,0,0.7);
+  z-index: 200; backdrop-filter: blur(4px);
+  align-items: center; justify-content: center;
+}
+.dash-modal-overlay.open { display: flex; }
+.dash-modal {
+  background: #0f0f18; border: 1px solid var(--border);
+  border-radius: 20px; width: 100%; max-width: 520px;
+  max-height: 90vh; overflow-y: auto;
+  animation: fadeInUp 0.25s ease;
+}
+.dash-modal-header {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 24px 28px; border-bottom: 1px solid var(--border);
+}
+.dash-modal-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.1rem; font-weight: 700;
+}
+.dash-modal-close {
+  background: none; border: none; color: var(--muted);
+  font-size: 1.5rem; cursor: pointer; line-height: 1;
+  transition: color 0.2s;
+}
+.dash-modal-close:hover { color: var(--text); }
+.dash-modal-body { padding: 24px 28px; }
+
+.modal-section { margin-bottom: 24px; }
+.modal-section-label {
+  font-size: 0.7rem; font-weight: 700;
+  color: var(--accent); letter-spacing: 0.1em;
+  text-transform: uppercase; margin-bottom: 12px;
+}
+.modal-row {
+  display: flex; justify-content: space-between;
+  align-items: center; padding: 8px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.03);
+  font-size: 0.875rem;
+}
+.modal-row span { color: var(--muted); }
+.modal-row strong { color: var(--text); }
+.modal-desc-wrap { margin-top: 12px; }
+.modal-desc-label { font-size: 0.8rem; color: var(--muted); margin-bottom: 8px; display: block; }
+.modal-desc-text {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid var(--border);
+  border-radius: 10px; padding: 12px 16px;
+  font-size: 0.875rem; color: var(--text); line-height: 1.7;
+  white-space: pre-wrap;
+}
+
+.dash-textarea {
+  width: 100%; background: var(--card);
+  border: 1px solid var(--border); color: var(--text);
+  padding: 12px 16px; border-radius: 10px;
+  font-size: 0.875rem; font-family: 'DM Sans', sans-serif;
+  resize: vertical; min-height: 80px;
+  outline: none; transition: border 0.2s;
+}
+.dash-textarea:focus { border-color: var(--accent); }
+
+.dash-modal-footer {
+  display: flex; gap: 12px; justify-content: flex-end;
+  padding: 20px 28px; border-top: 1px solid var(--border);
+}
+.dash-btn-wa {
+  background: rgba(37,211,102,0.1); border: 1px solid rgba(37,211,102,0.25);
+  color: #25d366; padding: 10px 20px;
+  border-radius: 10px; font-size: 0.875rem; font-weight: 600;
+  cursor: pointer; transition: all 0.2s;
+  font-family: 'DM Sans', sans-serif;
+}
+.dash-btn-wa:hover { background: rgba(37,211,102,0.2); }
+.dash-btn-save {
+  background: var(--accent); color: #050508;
+  border: none; padding: 10px 24px;
+  border-radius: 10px; font-size: 0.875rem; font-weight: 700;
+  cursor: pointer; transition: all 0.2s;
+  font-family: 'DM Sans', sans-serif;
+}
+.dash-btn-save:hover { background: #00ddb0; }
+
+/* hide navbar di dashboard */
+#main-nav { display: none; }
+footer, .footer-bottom { display: none; }
+</style>
+
+</head>
+<body>
+
+  <!-- Notification Toast -->
+  <div class="notification" id="notification">
+    <div class="notification-title" id="notif-title"></div>
+    <div class="notification-text"  id="notif-text"></div>
+  </div>
+
+
+<div class="dash-wrap">
+
+  <!-- ── SIDEBAR ─────────────────────────────────────────── -->
+  <aside class="dash-sidebar">
+    <div class="dash-logo">Ascen<span>drix</span></div>
+
+    <nav class="dash-nav">
+      <a href="#" class="dash-nav-item active" onclick="showTab('orders', this)">
+        <span class="dash-nav-icon">📋</span> Semua Order
+        <span class="dash-badge" id="badge-total">0</span>
+      </a>
+      <a href="#" class="dash-nav-item" onclick="showTab('baru', this)">
+        <span class="dash-nav-icon">🔔</span> Baru Masuk
+        <span class="dash-badge dash-badge-new" id="badge-baru">0</span>
+      </a>
+      <a href="#" class="dash-nav-item" onclick="showTab('dikerjakan', this)">
+        <span class="dash-nav-icon">⚙️</span> Dikerjakan
+      </a>
+      <a href="#" class="dash-nav-item" onclick="showTab('selesai', this)">
+        <span class="dash-nav-icon">✅</span> Selesai
+      </a>
+      <a href="#" class="dash-nav-item" onclick="showTab('batal', this)">
+        <span class="dash-nav-icon">❌</span> Dibatalkan
+      </a>
+    </nav>
+
+    <div class="dash-sidebar-footer">
+      <a href="{% url 'landing:index' %}" class="dash-back-link">← Ke Landing Page</a>
+      <a href="{% url 'admin:logout' %}" class="dash-logout">Logout</a>
+    </div>
+  </aside>
+
+  <!-- ── MAIN CONTENT ───────────────────────────────────── -->
+  <main class="dash-main">
+
+    <!-- Header -->
+    <div class="dash-header">
+      <div>
+        <h1 class="dash-title">Dashboard Order</h1>
+        <p class="dash-subtitle">Kelola semua pesanan masuk dari klien</p>
+      </div>
+      <div class="dash-header-right">
+        <div class="dash-live-dot"></div>
+        <span class="dash-live-text">Live</span>
+        <button class="dash-refresh-btn" onclick="loadOrders()">Refresh</button>
+      </div>
+    </div>
+
+    <!-- Stats Cards -->
+    <div class="dash-stats">
+      <div class="dash-stat-card">
+        <div class="dash-stat-num" id="stat-total">-</div>
+        <div class="dash-stat-label">Total Order</div>
+      </div>
+      <div class="dash-stat-card dash-stat-new">
+        <div class="dash-stat-num" id="stat-baru">-</div>
+        <div class="dash-stat-label">Baru Masuk</div>
+      </div>
+      <div class="dash-stat-card dash-stat-progress">
+        <div class="dash-stat-num" id="stat-progress">-</div>
+        <div class="dash-stat-label">Sedang Dikerjakan</div>
+      </div>
+      <div class="dash-stat-card dash-stat-done">
+        <div class="dash-stat-num" id="stat-selesai">-</div>
+        <div class="dash-stat-label">Selesai</div>
+      </div>
+    </div>
+
+    <!-- Search & Filter -->
+    <div class="dash-toolbar">
+      <input type="text" class="dash-search" id="dash-search"
+             placeholder="Cari nama, email, layanan..."
+             oninput="filterTable()">
+      <select class="dash-select" id="dash-filter-layanan" onchange="filterTable()">
+        <option value="">Semua Layanan</option>
+        <option value="landing">Landing Page</option>
+        <option value="bisnis">Website Bisnis</option>
+        <option value="ecommerce">Toko Online</option>
+        <option value="pwa">PWA</option>
+        <option value="redesign">Redesign</option>
+        <option value="maintenance">Maintenance</option>
+      </select>
+    </div>
+
+    <!-- Order Table -->
+    <div class="dash-table-wrap">
+      <table class="dash-table" id="order-table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Klien</th>
+            <th>Layanan</th>
+            <th>Status</th>
+            <th>Tanggal</th>
+            <th>Aksi</th>
+          </tr>
+        </thead>
+        <tbody id="order-tbody">
+          <tr><td colspan="6" class="dash-loading">Memuat data...</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+  </main>
+</div>
+
+<!-- ── MODAL DETAIL ORDER ─────────────────────────────────── -->
+<div class="dash-modal-overlay" id="modal-overlay" onclick="closeModal()">
+  <div class="dash-modal" onclick="event.stopPropagation()">
+    <div class="dash-modal-header">
+      <h3 class="dash-modal-title" id="modal-title">Detail Order</h3>
+      <button class="dash-modal-close" onclick="closeModal()">×</button>
+    </div>
+
+    <div class="dash-modal-body">
+      <!-- Info Klien -->
+      <div class="modal-section">
+        <div class="modal-section-label">Info Klien</div>
+        <div class="modal-row"><span>Nama</span><strong id="m-nama">-</strong></div>
+        <div class="modal-row"><span>Email</span><strong id="m-email">-</strong></div>
+        <div class="modal-row"><span>WhatsApp</span><strong id="m-wa">-</strong></div>
+      </div>
+
+      <!-- Detail Pesanan -->
+      <div class="modal-section">
+        <div class="modal-section-label">Detail Pesanan</div>
+        <div class="modal-row"><span>Layanan</span><strong id="m-layanan">-</strong></div>
+        <div class="modal-row"><span>Tanggal</span><strong id="m-tanggal">-</strong></div>
+        <div class="modal-desc-wrap">
+          <span class="modal-desc-label">Deskripsi Project</span>
+          <p id="m-deskripsi" class="modal-desc-text">-</p>
+        </div>
+      </div>
+
+      <!-- Update Status -->
+      <div class="modal-section">
+        <div class="modal-section-label">Update Status</div>
+        <select class="dash-select" id="m-status" style="width:100%; margin-bottom:12px;">
+          <option value="baru">Baru Masuk</option>
+          <option value="diproses">Sedang Diproses</option>
+          <option value="menunggu">Menunggu Konfirmasi Klien</option>
+          <option value="dikerjakan">Sedang Dikerjakan</option>
+          <option value="selesai">Selesai</option>
+          <option value="batal">Dibatalkan</option>
+        </select>
+        <textarea class="dash-textarea" id="m-catatan"
+                  placeholder="Catatan admin (opsional)..."></textarea>
+      </div>
+    </div>
+
+    <div class="dash-modal-footer">
+      <button class="dash-btn-wa" id="btn-wa" onclick="bukaWaKlien()">
+        WA Klien
+      </button>
+      <button class="dash-btn-save" onclick="simpanStatus()">
+        Simpan Perubahan
+      </button>
+    </div>
+  </div>
+</div>
+
+
+
+
+<script>
+const DASH_ORDER_URL  = "{% url 'landing:dash_orders' %}";
+const DASH_UPDATE_URL = "{% url 'landing:dash_update' %}";
+
+// ── State ─────────────────────────────────────────────────────
+let allOrders    = [];
+let currentTab   = 'orders';
+let currentOrder = null;
+
+// ── Load Orders dari API ──────────────────────────────────────
+async function loadOrders() {
+  try {
+    const res  = await fetch(DASH_ORDER_URL);
+    const data = await res.json();
+    allOrders  = data.orders;
+    updateStats(data.stats);
+    renderTable(getFilteredOrders());
+  } catch (e) {
+    document.getElementById('order-tbody').innerHTML =
+      '<tr><td colspan="6" class="dash-loading">Gagal memuat data. Coba refresh.</td></tr>';
+  }
+}
+
+// ── Update Stats Cards ────────────────────────────────────────
+function updateStats(stats) {
+  document.getElementById('stat-total').textContent   = stats.total;
+  document.getElementById('stat-baru').textContent    = stats.baru;
+  document.getElementById('stat-progress').textContent= stats.dikerjakan;
+  document.getElementById('stat-selesai').textContent = stats.selesai;
+  document.getElementById('badge-total').textContent  = stats.total;
+  document.getElementById('badge-baru').textContent   = stats.baru;
+}
+
+// ── Filter Logic ──────────────────────────────────────────────
+function getFilteredOrders() {
+  const keyword = document.getElementById('dash-search').value.toLowerCase();
+  const layanan = document.getElementById('dash-filter-layanan').value;
+
+  return allOrders.filter(o => {
+    const matchTab     = currentTab === 'orders' || o.status === currentTab;
+    const matchSearch  = !keyword ||
+      o.nama.toLowerCase().includes(keyword) ||
+      o.email.toLowerCase().includes(keyword) ||
+      o.layanan.toLowerCase().includes(keyword);
+    const matchLayanan = !layanan || o.layanan === layanan;
+    return matchTab && matchSearch && matchLayanan;
+  });
+}
+
+function filterTable() { renderTable(getFilteredOrders()); }
+
+function showTab(tab, el) {
+  event.preventDefault();
+  currentTab = tab;
+  document.querySelectorAll('.dash-nav-item').forEach(i => i.classList.remove('active'));
+  el.classList.add('active');
+  renderTable(getFilteredOrders());
+}
+
+// ── Render Table ──────────────────────────────────────────────
+const STATUS_LABEL = {
+  baru: 'Baru Masuk', diproses: 'Diproses',
+  menunggu: 'Menunggu', dikerjakan: 'Dikerjakan',
+  selesai: 'Selesai', batal: 'Dibatalkan',
+};
+const LAYANAN_LABEL = {
+  landing: 'Landing Page', bisnis: 'Website Bisnis',
+  ecommerce: 'Toko Online', pwa: 'PWA',
+  redesign: 'Redesign', maintenance: 'Maintenance',
+};
+
+function renderTable(orders) {
+  const tbody = document.getElementById('order-tbody');
+  if (!orders.length) {
+    tbody.innerHTML = '<tr><td colspan="6" class="dash-loading">Tidak ada order ditemukan.</td></tr>';
+    return;
+  }
+
+  tbody.innerHTML = orders.map(o => `
+    <tr>
+      <td style="color:var(--muted); font-size:0.8rem;">#${o.id}</td>
+      <td>
+        <div class="dash-klien-name">${o.nama}</div>
+        <div class="dash-klien-email">${o.email}</div>
+      </td>
+      <td>${LAYANAN_LABEL[o.layanan] || o.layanan}</td>
+      <td><span class="status-badge status-${o.status}">${STATUS_LABEL[o.status] || o.status}</span></td>
+      <td style="color:var(--muted); font-size:0.8rem;">${o.created_at}</td>
+      <td>
+        <button class="dash-btn-detail" onclick="bukaModal(${o.id})">Detail</button>
+        <button class="dash-btn-wa-sm" onclick="waLangsung('${o.whatsapp}', '${o.nama}')">WA</button>
+      </td>
+    </tr>
+  `).join('');
+}
+
+// ── Modal ─────────────────────────────────────────────────────
+function bukaModal(id) {
+  currentOrder = allOrders.find(o => o.id === id);
+  if (!currentOrder) return;
+
+  document.getElementById('modal-title').textContent  = `Order #${currentOrder.id} — ${currentOrder.nama}`;
+  document.getElementById('m-nama').textContent       = currentOrder.nama;
+  document.getElementById('m-email').textContent      = currentOrder.email;
+  document.getElementById('m-wa').textContent         = currentOrder.whatsapp;
+  document.getElementById('m-layanan').textContent    = LAYANAN_LABEL[currentOrder.layanan] || currentOrder.layanan;
+  document.getElementById('m-tanggal').textContent    = currentOrder.created_at;
+  document.getElementById('m-deskripsi').textContent  = currentOrder.deskripsi || '(tidak ada deskripsi)';
+  document.getElementById('m-status').value           = currentOrder.status;
+  document.getElementById('m-catatan').value          = currentOrder.catatan_admin || '';
+
+  document.getElementById('modal-overlay').classList.add('open');
+}
+
+function closeModal() {
+  document.getElementById('modal-overlay').classList.remove('open');
+  currentOrder = null;
+}
+
+// ── Simpan Status ─────────────────────────────────────────────
+async function simpanStatus() {
+  if (!currentOrder) return;
+
+  const status  = document.getElementById('m-status').value;
+  const catatan = document.getElementById('m-catatan').value;
+  const btn     = document.querySelector('.dash-btn-save');
+
+  btn.textContent = 'Menyimpan...';
+  btn.disabled    = true;
+
+  try {
+    const body = new URLSearchParams({ order_id: currentOrder.id, status, catatan_admin: catatan });
+    const res  = await fetch(DASH_UPDATE_URL, {
+      method: 'POST', body,
+      headers: { 'X-CSRFToken': getCsrfToken() },
+    });
+    const data = await res.json();
+
+    if (data.success) {
+      // Update local data
+      const idx = allOrders.findIndex(o => o.id === currentOrder.id);
+      if (idx !== -1) {
+        allOrders[idx].status        = status;
+        allOrders[idx].catatan_admin = catatan;
+      }
+      renderTable(getFilteredOrders());
+      await loadOrders(); // refresh stats
+      closeModal();
+      showNotif('Berhasil!', 'Status order berhasil diperbarui.', true);
+    } else {
+      showNotif('Gagal!', data.message || 'Terjadi kesalahan.', false);
+    }
+  } catch (e) {
+    showNotif('Error!', 'Koneksi bermasalah. Coba lagi.', false);
+  } finally {
+    btn.textContent = 'Simpan Perubahan';
+    btn.disabled    = false;
+  }
+}
+
+// ── WA Klien ──────────────────────────────────────────────────
+function bukaWaKlien() {
+  if (!currentOrder) return;
+  waLangsung(currentOrder.whatsapp, currentOrder.nama);
+}
+
+function waLangsung(nomor, nama) {
+  let n = nomor.replace(/[^0-9]/g, '');
+  if (n.startsWith('0')) n = '62' + n.slice(1);
+  const pesan = `Halo ${nama}, kami dari Ascendrix Studio ingin menindaklanjuti pesanan Anda. Apakah ada waktu untuk berdiskusi?`;
+  window.open(`https://wa.me/${n}?text=${encodeURIComponent(pesan)}`, '_blank');
+}
+
+// ── Init ──────────────────────────────────────────────────────
+loadOrders();
+setInterval(loadOrders, 60000); // auto refresh tiap 1 menit
+</script>
+
+
+<script>
+function getCsrfToken() {
+  const cookie = document.cookie.split(';').find(c => c.trim().startsWith('csrftoken='));
+  return cookie ? decodeURIComponent(cookie.split('=')[1]) : '';
+}
+function showNotif(title, text, success = true) {
+  const notif = document.getElementById('notification');
+  if (!notif) return;
+  document.getElementById('notif-title').textContent = title;
+  document.getElementById('notif-text').textContent  = text;
+  notif.style.borderColor = success ? 'var(--accent)' : '#ef4444';
+  notif.classList.add('show');
+  setTimeout(() => notif.classList.remove('show'), 4500);
+}
+</script>
+
+</body>
+</html>

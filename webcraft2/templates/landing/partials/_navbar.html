@@ -1,0 +1,15 @@
+{% load static %}
+<nav id="main-nav">
+  <a href="{% url 'landing:index' %}" class="logo">Ascen<span>drix</span></a>
+
+  <ul class="nav-links">
+    <li><a href="{% url 'landing:index' %}#services">Layanan</a></li>
+    <li><a href="{% url 'landing:index' %}#showcase">Teknologi</a></li>
+    <li><a href="{% url 'landing:index' %}#process">Proses</a></li>
+    <li><a href="{% url 'landing:index' %}#komentar">Testimoni</a></li>
+    <li><a href="{% url 'landing:portfolio' %}">Portofolio</a></li>
+    <li><a href="{% url 'landing:about' %}">Tentang</a></li>
+  </ul>
+
+  <a href="{% url 'landing:index' %}#order" class="nav-cta">Pesan Sekarang</a>
+</nav>

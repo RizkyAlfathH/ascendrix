@@ -1,0 +1,430 @@
+{% extends "landing/base.html" %}
+
+{% block title %}Portofolio — Ascendrix Studio{% endblock %}
+
+{% block content %}
+
+<!-- ── PAGE HERO ──────────────────────────────────────────── -->
+<section class="page-hero">
+  <div class="page-hero-content">
+    <div class="section-tag" style="justify-content:center;">Portofolio</div>
+    <h1 class="page-hero-title">
+      Karya yang<br>
+      <span style="color:var(--accent);">berbicara sendiri</span>
+    </h1>
+    <p class="page-hero-sub">
+      Setiap project di bawah ini adalah bukti nyata — bukan sekadar tampilan cantik,
+      tapi website yang beneran membantu bisnis klien tumbuh.
+    </p>
+  </div>
+</section>
+
+<!-- ── FILTER (dekoratif) ─────────────────────────────────── -->
+<div class="filter-bar">
+  <button class="filter-btn active" onclick="filterPorto(this, 'all')">Semua</button>
+  <button class="filter-btn" onclick="filterPorto(this, 'landing')">Landing Page</button>
+  <button class="filter-btn" onclick="filterPorto(this, 'bisnis')">Website Bisnis</button>
+  <button class="filter-btn" onclick="filterPorto(this, 'ecommerce')">Toko Online</button>
+  <button class="filter-btn" onclick="filterPorto(this, 'pwa')">Web App</button>
+</div>
+
+<!-- ── PORTFOLIO GRID ─────────────────────────────────────── -->
+<section style="padding: 40px 60px 120px; background: var(--bg);">
+  <div class="porto-grid">
+
+    <div class="porto-card fade-in" data-category="bisnis">
+      <div class="porto-thumb" style="background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);">
+        <div class="porto-mockup">
+          <div class="mockup-bar"><span></span><span></span><span></span></div>
+          <div class="mockup-content">
+            <div class="mockup-nav"></div>
+            <div class="mockup-hero"></div>
+            <div class="mockup-cards">
+              <div></div><div></div><div></div>
+            </div>
+          </div>
+        </div>
+        <div class="porto-category-badge">Website Bisnis</div>
+      </div>
+      <div class="porto-info">
+        <div class="porto-client">Klinik Aesthetic Bandung</div>
+        <h3 class="porto-title">Website Profil & Booking Online</h3>
+        <p class="porto-desc">Redesign total dari website lama. Sekarang klien bisa booking langsung dari website. Konversi naik 3x dalam 2 bulan pertama.</p>
+        <div class="porto-meta">
+          <div class="porto-tags">
+            <span class="porto-tag">Django</span>
+            <span class="porto-tag">Tailwind</span>
+            <span class="porto-tag">WhatsApp API</span>
+          </div>
+          <div class="porto-result">📈 +300% leads</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="porto-card fade-in" data-category="ecommerce">
+      <div class="porto-thumb" style="background: linear-gradient(135deg, #1a0533, #2d1b69, #11024c);">
+        <div class="porto-mockup">
+          <div class="mockup-bar"><span></span><span></span><span></span></div>
+          <div class="mockup-content">
+            <div class="mockup-nav"></div>
+            <div class="mockup-hero" style="background: rgba(124,58,237,0.3);"></div>
+            <div class="mockup-cards">
+              <div></div><div></div><div></div>
+            </div>
+          </div>
+        </div>
+        <div class="porto-category-badge" style="background: rgba(124,58,237,0.2); border-color: rgba(124,58,237,0.4); color: #a855f7;">Toko Online</div>
+      </div>
+      <div class="porto-info">
+        <div class="porto-client">Batik Nusantara Store</div>
+        <h3 class="porto-title">E-Commerce dengan Payment Gateway</h3>
+        <p class="porto-desc">Toko online lengkap dengan Midtrans, manajemen stok real-time, dan laporan penjualan harian. Omzet naik signifikan bulan pertama.</p>
+        <div class="porto-meta">
+          <div class="porto-tags">
+            <span class="porto-tag">Django</span>
+            <span class="porto-tag">Midtrans</span>
+            <span class="porto-tag">MySQL</span>
+          </div>
+          <div class="porto-result">🛒 +150% omzet</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="porto-card fade-in" data-category="landing">
+      <div class="porto-thumb" style="background: linear-gradient(135deg, #0d1f0d, #1a3a1a, #0a2a0a);">
+        <div class="porto-mockup">
+          <div class="mockup-bar"><span></span><span></span><span></span></div>
+          <div class="mockup-content">
+            <div class="mockup-nav"></div>
+            <div class="mockup-hero" style="background: rgba(0,245,100,0.2);"></div>
+            <div class="mockup-cards">
+              <div></div><div></div><div></div>
+            </div>
+          </div>
+        </div>
+        <div class="porto-category-badge" style="background: rgba(0,245,100,0.1); border-color: rgba(0,245,100,0.3); color: #00f564;">Landing Page</div>
+      </div>
+      <div class="porto-info">
+        <div class="porto-client">GoFit Gym Bandung</div>
+        <h3 class="porto-title">Landing Page Promosi Membership</h3>
+        <p class="porto-desc">Landing page khusus campaign promo membership gym. Dioptimalkan untuk Google Ads dengan A/B testing form pendaftaran.</p>
+        <div class="porto-meta">
+          <div class="porto-tags">
+            <span class="porto-tag">HTML/CSS/JS</span>
+            <span class="porto-tag">Google Ads</span>
+            <span class="porto-tag">Analytics</span>
+          </div>
+          <div class="porto-result">💰 ROAS 8.4x</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="porto-card fade-in" data-category="pwa">
+      <div class="porto-thumb" style="background: linear-gradient(135deg, #1a0a00, #3d1f00, #2a1500);">
+        <div class="porto-mockup">
+          <div class="mockup-bar"><span></span><span></span><span></span></div>
+          <div class="mockup-content">
+            <div class="mockup-nav"></div>
+            <div class="mockup-hero" style="background: rgba(245,158,11,0.2);"></div>
+            <div class="mockup-cards">
+              <div></div><div></div><div></div>
+            </div>
+          </div>
+        </div>
+        <div class="porto-category-badge" style="background: rgba(245,158,11,0.1); border-color: rgba(245,158,11,0.3); color: #f59e0b;">Web App</div>
+      </div>
+      <div class="porto-info">
+        <div class="porto-client">Warung Makan Bu Sari</div>
+        <h3 class="porto-title">PWA Manajemen Pesanan & Menu</h3>
+        <p class="porto-desc">Aplikasi web progressive untuk manajemen menu, pesanan, dan laporan keuangan harian. Bisa diinstall di HP tanpa App Store.</p>
+        <div class="porto-meta">
+          <div class="porto-tags">
+            <span class="porto-tag">Django</span>
+            <span class="porto-tag">PWA</span>
+            <span class="porto-tag">IndexedDB</span>
+          </div>
+          <div class="porto-result">⚡ 0.8s load time</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="porto-card fade-in" data-category="bisnis">
+      <div class="porto-thumb" style="background: linear-gradient(135deg, #00131a, #003344, #001a2a);">
+        <div class="porto-mockup">
+          <div class="mockup-bar"><span></span><span></span><span></span></div>
+          <div class="mockup-content">
+            <div class="mockup-nav"></div>
+            <div class="mockup-hero" style="background: rgba(0,200,245,0.2);"></div>
+            <div class="mockup-cards">
+              <div></div><div></div><div></div>
+            </div>
+          </div>
+        </div>
+        <div class="porto-category-badge">Website Bisnis</div>
+      </div>
+      <div class="porto-info">
+        <div class="porto-client">CV. Maju Jaya Konstruksi</div>
+        <h3 class="porto-title">Website Company Profile + CMS</h3>
+        <p class="porto-desc">Website company profile profesional dengan CMS khusus supaya klien bisa update project dan portofolio sendiri tanpa perlu developer.</p>
+        <div class="porto-meta">
+          <div class="porto-tags">
+            <span class="porto-tag">Django CMS</span>
+            <span class="porto-tag">Bootstrap</span>
+            <span class="porto-tag">MySQL</span>
+          </div>
+          <div class="porto-result">🏆 95 Lighthouse score</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="porto-card fade-in" data-category="landing">
+      <div class="porto-thumb" style="background: linear-gradient(135deg, #1a001a, #3d003d, #2a002a);">
+        <div class="porto-mockup">
+          <div class="mockup-bar"><span></span><span></span><span></span></div>
+          <div class="mockup-content">
+            <div class="mockup-nav"></div>
+            <div class="mockup-hero" style="background: rgba(245,0,200,0.2);"></div>
+            <div class="mockup-cards">
+              <div></div><div></div><div></div>
+            </div>
+          </div>
+        </div>
+        <div class="porto-category-badge" style="background: rgba(245,0,200,0.1); border-color: rgba(245,0,200,0.3); color: #f500c8;">Landing Page</div>
+      </div>
+      <div class="porto-info">
+        <div class="porto-client">Kursus Online Desain Grafis</div>
+        <h3 class="porto-title">Landing Page Enrollment Kursus</h3>
+        <p class="porto-desc">Landing page high-converting untuk program kursus desain. Integrasi Google Form, countdown timer, dan social proof dinamis.</p>
+        <div class="porto-meta">
+          <div class="porto-tags">
+            <span class="porto-tag">HTML/JS</span>
+            <span class="porto-tag">Meta Ads</span>
+            <span class="porto-tag">Pixel</span>
+          </div>
+          <div class="porto-result">📊 12% conversion rate</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── CTA ────────────────────────────────────────────────── -->
+<section class="cta-section">
+  <div class="section-tag" style="justify-content:center;">Proyek Berikutnya</div>
+  <h2 class="section-title">Mau jadi bagian<br>dari portofolio kami?</h2>
+  <p class="section-sub" style="margin: 0 auto 48px;">
+    Setiap project baru adalah kesempatan kami untuk menghasilkan karya terbaik.
+    Ceritakan visi kamu dan mari kita wujudkan bersama.
+  </p>
+  <br>
+  <a href="{% url 'landing:index' %}#order" class="btn-primary" style="font-size:1.05rem; padding:18px 48px;">
+    Mulai Project Sekarang →
+  </a>
+</section>
+
+{% endblock %}
+
+{% block extra_css %}
+<style>
+/* ── Page Hero (sama kayak about) ──────────────────── */
+.page-hero {
+  min-height: 60vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 140px 60px 80px;
+  position: relative;
+  overflow: hidden;
+}
+.page-hero::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(0,245,196,0.06) 0%, transparent 70%);
+}
+.page-hero-content { position: relative; z-index: 2; max-width: 700px; }
+.page-hero-title {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+  margin: 20px 0 24px;
+}
+.page-hero-sub {
+  font-size: 1.1rem;
+  color: var(--muted);
+  line-height: 1.8;
+  max-width: 560px;
+  margin: 0 auto;
+}
+
+/* ── Filter Bar ───────────────────────────────────── */
+.filter-bar {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+  padding: 40px 60px 0;
+  background: var(--bg);
+}
+.filter-btn {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  padding: 10px 24px; border-radius: 100px;
+  font-size: 0.875rem; font-weight: 500;
+  cursor: pointer; transition: all 0.3s;
+  font-family: 'DM Sans', sans-serif;
+  letter-spacing: 0.02em;
+}
+.filter-btn:hover { border-color: var(--accent); color: var(--accent); }
+.filter-btn.active {
+  background: var(--accent); color: #050508;
+  border-color: var(--accent); font-weight: 700;
+}
+
+/* ── Portfolio Grid ───────────────────────────────── */
+.porto-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 32px;
+}
+.porto-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  overflow: hidden;
+  transition: all 0.35s;
+}
+.porto-card:hover {
+  border-color: rgba(0,245,196,0.2);
+  transform: translateY(-6px);
+  box-shadow: 0 24px 48px rgba(0,0,0,0.4);
+}
+.porto-card.hidden { display: none; }
+
+/* Thumbnail / Mockup Area */
+.porto-thumb {
+  position: relative;
+  height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.porto-mockup {
+  width: 200px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+}
+.mockup-bar {
+  background: rgba(255,255,255,0.06);
+  padding: 6px 10px;
+  display: flex;
+  gap: 5px;
+  align-items: center;
+}
+.mockup-bar span {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.2);
+}
+.mockup-content { padding: 10px; }
+.mockup-nav {
+  height: 8px;
+  background: rgba(255,255,255,0.06);
+  border-radius: 4px;
+  margin-bottom: 8px;
+}
+.mockup-hero {
+  height: 48px;
+  background: rgba(0,245,196,0.1);
+  border-radius: 4px;
+  margin-bottom: 8px;
+}
+.mockup-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+}
+.mockup-cards div {
+  height: 24px;
+  background: rgba(255,255,255,0.04);
+  border-radius: 3px;
+}
+.porto-category-badge {
+  position: absolute;
+  top: 16px; right: 16px;
+  background: rgba(0,245,196,0.1);
+  border: 1px solid rgba(0,245,196,0.25);
+  color: var(--accent);
+  padding: 4px 12px; border-radius: 100px;
+  font-size: 0.72rem; font-weight: 600;
+  letter-spacing: 0.06em; text-transform: uppercase;
+}
+
+/* Info */
+.porto-info { padding: 24px; }
+.porto-client {
+  font-size: 0.75rem; color: var(--accent);
+  letter-spacing: 0.1em; text-transform: uppercase;
+  font-weight: 600; margin-bottom: 8px;
+}
+.porto-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.05rem; font-weight: 700;
+  margin-bottom: 10px; line-height: 1.4;
+}
+.porto-desc {
+  font-size: 0.875rem;
+  color: var(--muted);
+  line-height: 1.7;
+  margin-bottom: 16px;
+}
+.porto-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.porto-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+.porto-tag {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  padding: 3px 10px; border-radius: 100px;
+  font-size: 0.72rem; font-weight: 500;
+}
+.porto-result {
+  font-size: 0.8rem; font-weight: 700;
+  color: var(--accent); white-space: nowrap;
+  font-family: 'Syne', sans-serif;
+}
+</style>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+function filterPorto(btn, category) {
+  // Update active button
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+
+  // Show/hide cards
+  document.querySelectorAll('.porto-card').forEach(card => {
+    if (category === 'all' || card.dataset.category === category) {
+      card.classList.remove('hidden');
+    } else {
+      card.classList.add('hidden');
+    }
+  });
+}
+</script>
+{% endblock %}
